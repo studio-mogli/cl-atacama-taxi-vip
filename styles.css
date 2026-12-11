@@ -460,26 +460,20 @@ button {
   object-fit: cover;
   object-position: center 62%;
   opacity: 0.92;
-  filter: brightness(1.12) contrast(1.06);
+  filter: saturate(1.12) contrast(1.06);
   transform: scale(1.01);
 }
 
 .hero-scrim {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(18, 17, 16, 0.58) 0%,
-      rgba(18, 17, 16, 0.24) 42%,
-      rgba(18, 17, 16, 0.88) 100%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(18, 17, 16, 0.72) 0%,
-      rgba(18, 17, 16, 0.25) 55%,
-      rgba(18, 17, 16, 0.15) 100%
-    );
+  background: linear-gradient(
+    180deg,
+    rgba(12, 11, 10, 0.28) 0%,
+    rgba(12, 11, 10, 0.48) 52%,
+    rgba(18, 17, 16, 0.92) 100%
+  );
+  pointer-events: none;
 }
 
 .hero-inner {
@@ -2158,5 +2152,452 @@ button {
   .route-card,
   .dark-feature-card {
     transition: none;
+  }
+}
+
+/* ==========================================================================
+   DUAL-BRAND, OFFICIAL CLP RATES, EXCURSIONS, BALLOON & VERIFIED REVIEWS
+   ========================================================================== */
+
+/* Dual-Brand Header & Footer Separator */
+.brand-sep {
+  color: var(--ochre, #E8A863);
+  font-weight: 700;
+  margin: 0 0.2em;
+}
+
+/* Official CLP Price Row on Calama Airport Cards */
+.route-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.85rem 0 0.65rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed var(--border-adobe, #E2D9CE);
+}
+
+.price-amount {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--obsidian, #121110);
+  line-height: 1;
+}
+
+.price-unit {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted, #6B6259);
+}
+
+/* ==========================================================================
+   Section 5: Cielo del Desierto — Hot Air Balloon & 9 Private Excursions
+   ========================================================================== */
+.tours-header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: end;
+  margin-bottom: 2.25rem;
+}
+
+.tours-scenic-thumb {
+  position: relative;
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #1C1A18;
+  aspect-ratio: 16 / 9;
+}
+
+.tours-scenic-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.media-fallback-dark {
+  background: linear-gradient(135deg, #1E1B18 0%, #2C251F 100%);
+  color: var(--ochre, #E8A863);
+}
+
+/* Featured Hot Air Balloon Spotlight */
+.balloon-spotlight {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: linear-gradient(145deg, #1D1A17 0%, #151311 100%);
+  border: 1px solid rgba(232, 168, 99, 0.32);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 2.75rem;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+}
+
+.balloon-media {
+  position: relative;
+  min-height: 240px;
+  background: #1A1816;
+  overflow: hidden;
+}
+
+.balloon-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-badge-ochre {
+  background: rgba(18, 17, 16, 0.86);
+  color: var(--ochre, #E8A863);
+  border: 1px solid rgba(232, 168, 99, 0.45);
+}
+
+.balloon-body {
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.balloon-title {
+  margin: 0.4rem 0 0.75rem;
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  line-height: 1.18;
+  color: #FAF7F2;
+  font-weight: 700;
+}
+
+.balloon-desc {
+  margin: 0 0 1.25rem;
+  color: rgba(246, 242, 236, 0.78);
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.balloon-meta-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.balloon-stat {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+}
+
+.balloon-stat-k {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: rgba(232, 168, 99, 0.85);
+  margin-bottom: 0.25rem;
+}
+
+.balloon-stat-v {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #FAF7F2;
+}
+
+.balloon-stat-v small {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: rgba(246, 242, 236, 0.68);
+}
+
+.btn-wa-large {
+  width: 100%;
+  justify-content: center;
+  padding: 0.95rem 1.35rem;
+  font-size: 0.96rem;
+}
+
+/* 9 Private Excursions Grid */
+.excursions-head {
+  margin-bottom: 1.4rem;
+}
+
+.excursions-note {
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+  color: rgba(246, 242, 236, 0.7);
+}
+
+.tours-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.tour-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.tour-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(232, 168, 99, 0.45);
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.tour-card-featured {
+  border-color: rgba(232, 168, 99, 0.36);
+  background: linear-gradient(180deg, rgba(232, 168, 99, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+}
+
+.tour-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.tour-price {
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: var(--ochre, #E8A863);
+  letter-spacing: -0.01em;
+}
+
+.tour-badge {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.26rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(246, 242, 236, 0.86);
+  white-space: nowrap;
+}
+
+.tour-card-featured .tour-badge {
+  background: rgba(232, 168, 99, 0.2);
+  color: var(--ochre, #E8A863);
+}
+
+.tour-name {
+  margin: 0 0 0.45rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #FAF7F2;
+  line-height: 1.28;
+}
+
+.tour-inclusion {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: rgba(246, 242, 236, 0.72);
+}
+
+.tour-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.72rem 1rem;
+  border-radius: 10px;
+  background: rgba(37, 211, 102, 0.12);
+  border: 1px solid rgba(37, 211, 102, 0.35);
+  color: #6FF09C;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.tour-cta:hover {
+  background: #25D366;
+  border-color: #25D366;
+  color: #0D1B12;
+}
+
+/* ==========================================================================
+   Section 6: Verified Google Reviews Rail (Swipe on Mobile, 3-Col Desktop)
+   ========================================================================== */
+.reviews-block {
+  margin-top: 2rem;
+}
+
+.reviews-swipe-hint {
+  margin: 0 0 0.75rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted, #6B6259);
+}
+
+.reviews-grid {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.5rem;
+}
+
+.reviews-grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.reviews-grid::-webkit-scrollbar-thumb {
+  background: rgba(18, 17, 16, 0.18);
+  border-radius: 999px;
+}
+
+.review-card {
+  flex: 0 0 85%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  background: #FFFFFF;
+  border: 1px solid var(--border-adobe, #E2D9CE);
+  border-radius: 16px;
+  padding: 1.35rem;
+  box-shadow: 0 6px 20px rgba(18, 17, 16, 0.05);
+}
+
+.review-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.review-stars {
+  color: #D98A1A;
+  font-size: 0.98rem;
+  letter-spacing: 0.06em;
+}
+
+.review-tag {
+  font-size: 0.68rem;
+  padding: 0.24rem 0.55rem;
+  border-radius: 999px;
+  background: #F4EDE4;
+  color: #5C4E3E;
+  white-space: nowrap;
+}
+
+.review-quote {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: #2B2622;
+}
+
+.review-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid #EFE8DF;
+}
+
+.review-author {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #121110;
+}
+
+.review-source {
+  margin: 0.15rem 0 0;
+  font-size: 0.76rem;
+  color: #6B6259;
+}
+
+.review-verify-link {
+  font-size: 0.74rem;
+  color: #9A5B13;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.review-verify-link:hover {
+  text-decoration: underline;
+}
+
+/* Dual Google Maps Links in Footer */
+.map-links-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (min-width: 640px) {
+  .tours-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .review-card {
+    flex: 0 0 62%;
+  }
+}
+
+@media (min-width: 900px) {
+  .tours-header {
+    grid-template-columns: 1.35fr 0.85fr;
+  }
+
+  .balloon-spotlight {
+    grid-template-columns: 1.05fr 1fr;
+  }
+
+  .balloon-media {
+    min-height: 340px;
+  }
+
+  .balloon-body {
+    padding: 2.25rem 2.5rem;
+  }
+
+  .btn-wa-large {
+    width: auto;
+    align-self: flex-start;
+  }
+
+  .tours-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .reviews-swipe-hint {
+    display: none;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+
+  .review-card {
+    flex: none;
   }
 }
