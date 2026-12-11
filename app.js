@@ -1,9 +1,9 @@
 /*
 ==========================================================================
   Engineered by Studio Mogli — https://studiomogli.com
-  Project: Taxi vip - Transfer Aeropuerto (San Pedro de Atacama, Chile)
-  Core Runtime: Auto-Detected i18n, Portal Pickers, Verified Reviews &
-                Dual-Language WhatsApp Routing
+  Project: Taxi vip - Transfer Aeropuerto × Cielo del Desierto
+  Core Runtime: Auto-Detected i18n, Portal Pickers, 9-Excursion Renderer,
+                Verified Reviews & Dual-Language WhatsApp Routing
 ==========================================================================
 */
 window.StudioMogli = (function () {
@@ -11,7 +11,7 @@ window.StudioMogli = (function () {
 
   try {
     console.log(
-      '%c STUDIO MOGLI %c Engineered for Taxi vip - Transfer Aeropuerto — https://studiomogli.com ',
+      '%c STUDIO MOGLI %c Engineered for Taxi vip × Cielo del Desierto — https://studiomogli.com ',
       'background:#121110;color:#E8A863;font-weight:700;padding:4px 8px;border-radius:4px 0 0 4px;',
       'background:#F6F2EC;color:#121110;padding:4px 8px;border:1px solid #E2D9CE;border-radius:0 4px 4px 0;'
     );
@@ -55,10 +55,11 @@ window.StudioMogli = (function () {
       shortMonths: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
     },
     routes: {
-      cjc_to_spa: { full: 'Aeropuerto de Calama (CJC) → San Pedro de Atacama' },
-      spa_to_cjc: { full: 'San Pedro de Atacama → Aeropuerto de Calama (CJC)' },
-      round_trip: { full: 'Ida y Vuelta Aeropuerto de Calama (CJC ↔ San Pedro)' },
-      local_spa: { full: 'Traslado Local / Madrugada en San Pedro de Atacama' }
+      cjc_to_spa: { full: 'Aeropuerto de Calama (CJC) → San Pedro de Atacama ($90.000 CLP)' },
+      spa_to_cjc: { full: 'San Pedro de Atacama → Aeropuerto de Calama (CJC) ($90.000 CLP)' },
+      round_trip: { full: 'Ida y Vuelta Aeropuerto de Calama (CJC ↔ San Pedro) ($180.000 CLP)' },
+      private_tour: { full: 'Excursión Privada en San Pedro de Atacama (Cielo del Desierto)' },
+      balloon: { full: 'Experiencia en Globos Aerostáticos ($300.000 CLP por persona)' }
     },
     pax: {
       '1-2': { label: '1–2 Pasajeros', meta: 'Sedán Privado' },
@@ -66,13 +67,16 @@ window.StudioMogli = (function () {
       '5+': { label: '5+ Pasajeros', meta: 'Consulta para Grupo' }
     },
     wa: {
-      general: '¡Hola Edson! Quisiera cotizar un traslado privado con Taxi vip - Transfer Aeropuerto.',
+      general: '¡Hola Edson! Quisiera consultar disponibilidad con Taxi vip / Cielo del Desierto en San Pedro de Atacama.',
       vehicle: '¡Hola Edson! Quisiera reservar su sedán privado (Nissan Versa, 1–4 pasajeros) en San Pedro de Atacama.',
-      group: '¡Hola Edson! Viajamos en un grupo de 5 o más personas. ¿Podría indicarme opciones para coordinar nuestro traslado?',
-      routeIntro: '¡Hola Edson! Quisiera consultar la tarifa para un traslado privado:\n• Ruta: ',
+      group: '¡Hola Edson! Viajamos en un grupo de 5 o más personas. ¿Podría indicarme opciones para coordinar nuestro traslado o tour?',
+      balloon: '¡Hola Edson! Quisiera reservar la Experiencia en Globos Aerostáticos ($300.000 CLP por persona, vuelo de 45 min a 1 hora) en San Pedro de Atacama.',
+      routeIntro: '¡Hola Edson! Quisiera reservar un servicio privado:\n• Servicio: ',
+      tourIntro: '¡Hola Edson! Quisiera reservar esta excursión privada con Cielo del Desierto:\n• Excursión: ',
+      tourRateLabel: 'Tarifa publicada',
       localIntro: '¡Hola Edson! Quisiera coordinar un traslado local en San Pedro de Atacama hacia/desde: ',
-      quoteIntro: '¡Hola Edson! Quisiera cotizar un traslado privado:',
-      quoteRoute: 'Ruta',
+      quoteIntro: '¡Hola Edson! Quisiera coordinar y reservar:',
+      quoteRoute: 'Servicio / Ruta',
       quotePax: 'Pasajeros',
       quoteDate: 'Fecha',
       destinations: {
@@ -88,7 +92,8 @@ window.StudioMogli = (function () {
     { id: 'cjc_to_spa', code: 'CJC→SPA' },
     { id: 'spa_to_cjc', code: 'SPA→CJC' },
     { id: 'round_trip', code: 'CJC↔SPA' },
-    { id: 'local_spa', code: 'SPA' }
+    { id: 'private_tour', code: 'TOURS' },
+    { id: 'balloon', code: 'GLOBO' }
   ];
 
   const PAX_META = [
@@ -275,6 +280,9 @@ window.StudioMogli = (function () {
         const pair = getRouteMessagePair(key, pack, esPack);
         clientMsg = pair.client;
         esMsg = pair.es;
+      } else if (type === 'balloon') {
+        clientMsg = pack.wa.balloon || DRIVER_FALLBACK_ES.wa.balloon;
+        esMsg = esPack.wa.balloon || DRIVER_FALLBACK_ES.wa.balloon;
       } else if (type === 'vehicle') {
         clientMsg = pack.wa.vehicle;
         esMsg = esPack.wa.vehicle;
@@ -422,6 +430,61 @@ window.StudioMogli = (function () {
     }
 
     daysEl.innerHTML = html;
+  }
+
+  /* 9 Official Private Excursions Grid Renderer (Cielo del Desierto) */
+  function renderTours() {
+    const pack = getPack(currentLang);
+    const esPack = getDriverPack();
+    const grid = document.getElementById('tours-grid');
+    if (!grid) return;
+
+    const list = pack && Array.isArray(pack.tours) ? pack.tours : [];
+    const esList = esPack && Array.isArray(esPack.tours) ? esPack.tours : [];
+    if (!list.length) {
+      grid.innerHTML = '';
+      return;
+    }
+
+    const ctaText = (pack.ui && pack.ui.tour_cta) || 'Book on WhatsApp';
+    const clientIntro = (pack.wa && pack.wa.tourIntro) || DRIVER_FALLBACK_ES.wa.tourIntro;
+    const clientRateLabel = (pack.wa && pack.wa.tourRateLabel) || DRIVER_FALLBACK_ES.wa.tourRateLabel;
+    const esIntro = (esPack.wa && esPack.wa.tourIntro) || DRIVER_FALLBACK_ES.wa.tourIntro;
+    const esRateLabel = (esPack.wa && esPack.wa.tourRateLabel) || DRIVER_FALLBACK_ES.wa.tourRateLabel;
+
+    grid.innerHTML = list.map(function (tour, idx) {
+      const esMatch = esList.find(function (item) { return item.id === tour.id; }) || esList[idx] || tour;
+
+      const clientMsg =
+        clientIntro + tour.name + '\n' +
+        '• ' + clientRateLabel + ': ' + tour.price + ' (' + tour.inclusion + ')';
+
+      const esMsg =
+        esIntro + esMatch.name + '\n' +
+        '• ' + esRateLabel + ': ' + esMatch.price + ' (' + esMatch.inclusion + ')';
+
+      const href = buildWaUrl(formatWhatsAppMessage(clientMsg, esMsg, currentLang));
+      const badgeHtml = tour.badge
+        ? '<span class="tour-badge mono">' + escapeHtml(tour.badge) + '</span>'
+        : '';
+
+      return (
+        '<article class="tour-card' + (tour.featured ? ' tour-card-featured' : '') + '">' +
+          '<div>' +
+            '<div class="tour-card-top">' +
+              '<span class="tour-price mono">' + escapeHtml(tour.price) + '</span>' +
+              badgeHtml +
+            '</div>' +
+            '<h3 class="tour-name">' + escapeHtml(tour.name) + '</h3>' +
+            '<p class="tour-inclusion">' + escapeHtml(tour.inclusion) + '</p>' +
+          '</div>' +
+          '<a href="' + href + '" target="_blank" rel="noopener noreferrer" class="tour-cta">' +
+            '<span>' + escapeHtml(ctaText) + '</span>' +
+            '<span aria-hidden="true">→</span>' +
+          '</a>' +
+        '</article>'
+      );
+    }).join('');
   }
 
   /* Verified Google Reviews Rail Renderer */
@@ -610,6 +673,7 @@ window.StudioMogli = (function () {
     renderPaxPicker();
     renderDateDisplay();
     renderCalendar();
+    renderTours();
     renderReviews();
     updateAllWhatsAppLinks(lang);
   }
