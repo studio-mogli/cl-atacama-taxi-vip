@@ -1,7 +1,7 @@
 /*
 ==========================================================================
   Studio Mogli Language Pack — Español (Chile / Atacama)
-  Project: Taxi vip - Transfer Aeropuerto
+  Project: Taxi vip - Transfer Aeropuerto × Cielo del Desierto
 ==========================================================================
 */
 window.SM_LANGS = window.SM_LANGS || {};
@@ -10,8 +10,8 @@ window.SM_LANGS.es = {
   code: 'es',
   label: 'ES',
   meta: {
-    title: 'Taxi vip - Transfer Aeropuerto | San Pedro de Atacama ↔ Calama (CJC)',
-    description: 'Traslados privados 24/7 entre el Aeropuerto El Loa de Calama (CJC) y San Pedro de Atacama. Calificación 4.7 estrellas en Google. Reserva directa por WhatsApp con Edson.'
+    title: 'Taxi vip - Transfer Aeropuerto & Cielo del Desierto | San Pedro de Atacama',
+    description: 'Traslados privados Aeropuerto de Calama (CJC) a San Pedro de Atacama ($90.000 CLP), 9 excursiones privadas y vuelos en globo aerostático con Edson. 4.7★ en Google.'
   },
   calendar: {
     months: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
@@ -22,23 +22,28 @@ window.SM_LANGS.es = {
   routes: {
     cjc_to_spa: {
       label: 'Aeropuerto Calama → San Pedro',
-      meta: '~1h 15m · Recogida privada en llegadas',
-      full: 'Aeropuerto El Loa de Calama (CJC) → San Pedro de Atacama'
+      meta: '$90.000 CLP · ~1h 15m · Vehículo privado',
+      full: 'Aeropuerto El Loa de Calama (CJC) → San Pedro de Atacama ($90.000 CLP)'
     },
     spa_to_cjc: {
       label: 'San Pedro → Aeropuerto Calama',
-      meta: '~1h 15m · Salida puntual desde tu hotel',
-      full: 'San Pedro de Atacama → Aeropuerto El Loa de Calama (CJC)'
+      meta: '$90.000 CLP · ~1h 15m · Salida desde tu hotel',
+      full: 'San Pedro de Atacama → Aeropuerto El Loa de Calama (CJC) ($90.000 CLP)'
     },
     round_trip: {
       label: 'Ida y Vuelta (CJC ↔ San Pedro)',
-      meta: 'Asegura llegada y regreso de una vez',
-      full: 'Traslado Ida y Vuelta Aeropuerto de Calama (CJC ↔ San Pedro)'
+      meta: '$180.000 CLP · Llegada y regreso asegurados',
+      full: 'Traslado Ida y Vuelta Aeropuerto de Calama (CJC ↔ San Pedro) ($180.000 CLP)'
     },
-    local_spa: {
-      label: 'Local San Pedro / Madrugada',
-      meta: 'Globos, lodges, Quitor y recogidas nocturnas',
-      full: 'Traslado Local / Madrugada en San Pedro de Atacama'
+    private_tour: {
+      label: 'Excursión Privada en Atacama',
+      meta: 'Desde $70.000 CLP · Cielo del Desierto',
+      full: 'Excursión Privada en San Pedro de Atacama (Cielo del Desierto)'
+    },
+    balloon: {
+      label: 'Experiencia en Globos Aerostáticos',
+      meta: '$300.000 CLP / persona · 45 min – 1 hr',
+      full: 'Experiencia en Globos Aerostáticos ($300.000 CLP por persona)'
     }
   },
   pax: {
@@ -56,13 +61,16 @@ window.SM_LANGS.es = {
     }
   },
   wa: {
-    general: '¡Hola Edson! Quisiera consultar tarifa para un traslado privado con Taxi vip - Transfer Aeropuerto.',
-    vehicle: '¡Hola Edson! Quisiera reservar el sedán privado (Nissan Versa, 1–4 pasajeros) para un traslado en San Pedro de Atacama.',
-    group: '¡Hola Edson! Viajamos en un grupo de 5 o más personas. ¿Nos podría orientar sobre disponibilidad para nuestro traslado?',
-    routeIntro: '¡Hola Edson! Quisiera consultar la tarifa para un traslado privado:\n• Ruta: ',
+    general: '¡Hola Edson! Quisiera consultar disponibilidad con Taxi vip / Cielo del Desierto en San Pedro de Atacama.',
+    vehicle: '¡Hola Edson! Quisiera reservar su sedán privado (Nissan Versa, 1–4 pasajeros) en San Pedro de Atacama.',
+    group: '¡Hola Edson! Viajamos en un grupo de 5 o más personas. ¿Nos podría orientar sobre opciones para coordinar nuestro traslado o excursión?',
+    balloon: '¡Hola Edson! Quisiera reservar la Experiencia en Globos Aerostáticos ($300.000 CLP por persona, vuelo de 45 min a 1 hora) en San Pedro de Atacama.',
+    routeIntro: '¡Hola Edson! Quisiera reservar un traslado privado:\n• Servicio: ',
+    tourIntro: '¡Hola Edson! Quisiera reservar esta excursión privada con Cielo del Desierto:\n• Excursión: ',
+    tourRateLabel: 'Tarifa publicada',
     localIntro: '¡Hola Edson! Quisiera coordinar un traslado local en San Pedro de Atacama hacia/desde: ',
-    quoteIntro: '¡Hola Edson! Quisiera cotizar un traslado privado:',
-    quoteRoute: 'Ruta',
+    quoteIntro: '¡Hola Edson! Quisiera coordinar y reservar:',
+    quoteRoute: 'Servicio / Ruta',
     quotePax: 'Pasajeros',
     quoteDate: 'Fecha',
     destinations: {
@@ -72,6 +80,80 @@ window.SM_LANGS.es = {
       'Outer Hotels & Lodges': 'Hoteles y Lodges en las Afueras'
     }
   },
+  tours: [
+    {
+      id: 'chaxa',
+      name: 'Chaxa',
+      price: '$80.000 CLP',
+      badge: 'ESPERA 1H 20M',
+      inclusion: 'Incluye 1 hora y 20 minutos de espera en traslado privado.',
+      featured: false
+    },
+    {
+      id: 'cejar',
+      name: 'Laguna Cejar',
+      price: '$80.000 CLP',
+      badge: 'ESPERA 1H 20M',
+      inclusion: 'Incluye 1 hora y 20 minutos de espera en traslado privado.',
+      featured: false
+    },
+    {
+      id: 'piedras_rojas',
+      name: 'Piedras Rojas + Lagunas Altiplánicas',
+      price: '$180.000 CLP',
+      badge: 'ALTIPLANO',
+      inclusion: 'Incluye 1 hora y 30 minutos de espera en ruta privada.',
+      featured: true
+    },
+    {
+      id: 'valle_luna',
+      name: 'Valle de la Luna',
+      price: '$80.000 CLP',
+      badge: 'RECORRIDO COMPLETO',
+      inclusion: 'Servicio privado durante todo el recorrido.',
+      featured: false
+    },
+    {
+      id: 'valle_muerte',
+      name: 'Valle de la Muerte',
+      price: '$70.000 CLP',
+      badge: 'RECORRIDO COMPLETO',
+      inclusion: 'Servicio privado durante todo el recorrido.',
+      featured: false
+    },
+    {
+      id: 'vallecito',
+      name: 'Vallecito + Autobús Mágico',
+      price: '$80.000 CLP',
+      badge: 'RECORRIDO COMPLETO',
+      inclusion: 'Servicio privado durante todo el recorrido.',
+      featured: false
+    },
+    {
+      id: 'tatio',
+      name: 'Géiseres del Tatio',
+      price: '$220.000 CLP',
+      badge: 'TODO INCLUIDO',
+      inclusion: 'Servicio completo, todo incluido.',
+      featured: true
+    },
+    {
+      id: 'puritama',
+      name: 'Termas de Puritama',
+      price: '$80.000 CLP',
+      badge: 'ESPERA ~1H 20M',
+      inclusion: 'Incluye aproximadamente 1 hora y 20 minutos de espera.',
+      featured: false
+    },
+    {
+      id: 'puri_libre',
+      name: 'Puri Libre',
+      price: '$70.000 CLP',
+      badge: 'ESPERA 1H',
+      inclusion: 'Incluye 1 hora de espera en servicio privado.',
+      featured: false
+    }
+  ],
   reviews: [
     {
       author: 'Thomas Stur · Local Guide',
@@ -93,47 +175,48 @@ window.SM_LANGS.es = {
     }
   ],
   ui: {
-    nav_routes: 'Ruta Aeropuerto',
+    nav_routes: 'Aeropuerto ($90k)',
+    nav_tours: 'Excursiones y Globo',
     nav_vehicle: 'El Vehículo',
-    nav_local: 'Recogidas 24/7',
     nav_trust: 'Reseñas (4.7★)',
     nav_whatsapp: 'WhatsApp',
 
     hero_trust_pill: '4.7 · 15 Reseñas en Google · Abierto 24/7 ↗',
-    hero_corridor_badge: 'CJC ↔ SAN PEDRO · ~100 KM',
-    hero_headline: 'Traslados Privados del Aeropuerto de Calama a <span class="text-ochre">San Pedro de Atacama.</span>',
-    hero_subheadline: 'Sedán privado puerta a puerta directo con Edson. Sin esperas de transfers compartidos, recogidas 24/7 en Aeropuerto El Loa (CJC) y confirmación inmediata por WhatsApp.',
-    hero_perk_1: 'Sedán 100% Privado (1–4 Pax)',
-    hero_perk_2: 'Recogidas de Madrugada y Noche 24/7',
-    hero_perk_3: 'Trato Directo con el Conductor',
+    hero_corridor_badge: 'AEROPUERTO $90.000 CLP · TOURS PRIVADOS',
+    hero_headline: 'Traslados Privados y Excursiones en <span class="text-ochre">San Pedro de Atacama.</span>',
+    hero_subheadline: 'Aeropuerto de Calama (CJC) a San Pedro por $90.000 CLP, 9 excursiones privadas con Cielo del Desierto y vuelos en globo aerostático directo con Edson.',
+    hero_perk_1: 'Transfer CJC Privado ($90.000 CLP)',
+    hero_perk_2: '9 Excursiones Privadas y Globos',
+    hero_perk_3: 'Trato Directo 24/7 con Edson',
 
-    quote_eyebrow: 'COTIZACIÓN INMEDIATA POR WHATSAPP',
-    quote_title: 'Coordina Tu Traslado en Atacama',
+    quote_eyebrow: 'RESERVA DIRECTA POR WHATSAPP',
+    quote_title: 'Coordina Tu Traslado o Excursión',
     quote_online: 'Directo 24/7',
-    quote_route_label: 'Ruta',
+    quote_route_label: 'Servicio / Ruta',
     quote_pax_label: 'Pasajeros',
     quote_date_label: 'Fecha (Opcional)',
-    quote_cta: 'Consultar Tarifa por WhatsApp',
-    quote_note: 'Mensaje directo a Edson (+56 9 3268 0150) · Sin comisiones de agencia',
+    quote_cta: 'Reservar por WhatsApp',
+    quote_note: 'Mensaje directo a Edson (+56 9 3268 0150) · Tarifas claras en CLP',
     cal_clear: 'Borrar',
     cal_today: 'Hoy',
 
-    routes_eyebrow: 'CORREDOR AEROPUERTO EL LOA',
+    routes_eyebrow: 'TAXI VIP · CORREDOR AEROPUERTO EL LOA',
     routes_title: 'Directo Entre Calama (CJC) y San Pedro de Atacama',
-    routes_subtitle: 'Evita vans compartidas que hacen diez paradas antes de tu alojamiento. Sal de llegadas en El Loa directo hacia un sedán privado con aire acondicionado reservado solo para ti.',
-    stat_distance: '~100 KM RUTA DEL DESIERTO',
+    routes_subtitle: 'Evita vans compartidas con diez paradas antes de tu alojamiento. Sal de llegadas en El Loa directo hacia un sedán privado con aire acondicionado a tarifa fija.',
+    stat_rate: '$90.000 CLP · VEHÍCULO PRIVADO',
     stat_duration: '~1H 15M DIRECTO',
-    stat_private: 'SEDÁN PRIVADO',
+    stat_distance: '~100 KM RUTA DEL DESIERTO',
     airport_caption: 'Aeropuerto El Loa (CJC) · Recogida en Zona de Llegadas',
 
     route_popular_tag: 'MÁS SOLICITADA',
     route_time_approx: '~1h 15m',
+    route_price_unit: 'por vehículo privado',
     route_1_title: 'Aeropuerto de Calama (CJC) → San Pedro de Atacama',
     route_1_desc: 'Recogida privada en terminal El Loa coordinada con tu horario de vuelo y traslado directo hasta la puerta de tu hotel, lodge o Airbnb.',
     badge_private: '✓ Viaje 100% Privado',
     badge_flight: '✓ Coordinación de Vuelo',
     badge_door: '✓ Puerta a Puerta',
-    route_cta: 'Consultar Tarifa por WhatsApp',
+    route_cta_book: 'Reservar Traslado por WhatsApp',
 
     route_2_title: 'San Pedro de Atacama → Aeropuerto de Calama (CJC)',
     route_2_desc: 'Recogida puntual en tu alojamiento de San Pedro—ideal para vuelos de primera hora en la madrugada o salidas nocturnas desde Calama.',
@@ -141,6 +224,7 @@ window.SM_LANGS.es = {
     badge_ac: '✓ Aire Acondicionado',
 
     route_round_tag: 'IDA Y VUELTA',
+    route_round_unit: 'llegada + regreso',
     route_3_title: 'Traslado Ida y Vuelta (CJC ↔ San Pedro)',
     route_3_desc: 'Deja confirmados tanto tu llegada como tu regreso al aeropuerto en un solo WhatsApp directo con Edson antes de aterrizar.',
     badge_one_driver: '✓ Mismo Conductor de Confianza',
@@ -161,20 +245,24 @@ window.SM_LANGS.es = {
     vehicle_cta: 'Reservar Sedán Privado por WhatsApp',
     vehicle_group_link: '¿Viajas con 5 o más personas? Consulta con Edson por WhatsApp →',
 
-    local_eyebrow: 'TRASLADOS LOCALES AGENDADOS 24/7',
-    local_title: 'Madrugadas, Astroturismo y Recogidas en San Pedro',
-    local_subtitle: 'En Atacama el día parte antes del amanecer y termina pasada la medianoche. Agenda traslados privados puntuales dentro de San Pedro cuando no hay taxis circulando.',
-    local_card1_badge: 'MADRUGADA · 24/7',
-    local_card1_title: 'Recogidas de Madrugada y Zona de Globos',
-    local_card1_desc: 'Traslados puntuales entre 5:00 y 6:00 AM desde tu hotel hasta puntos de encuentro de globos aerostáticos y salidas tempranas al desierto.',
-    local_card2_badge: 'LODGES Y NOCHE',
-    local_card2_title: 'Hoteles en las Afueras, Quitor y Regresos Nocturnos',
-    local_card2_desc: 'Viajes seguros punto a punto entre el centro de San Pedro, lodges en Camino a Quitor, miradores cercanos y retornos de tours astronómicos.',
-    local_chips_prompt: 'TOCA UNA ZONA PARA ESCRIBIR DIRECTO A EDSON:',
-    chip_centro: 'San Pedro Centro',
-    chip_quitor: 'Camino a Quitor',
-    chip_balloon: 'Zona de Globos Aerostáticos',
-    chip_lodges: 'Hoteles y Lodges en las Afueras',
+    tours_eyebrow: 'CIELO DEL DESIERTO · TOURS PRIVADOS',
+    tours_title: 'Excursiones Privadas en Atacama y Globos Aerostáticos',
+    tours_subtitle: 'Recorre San Pedro de Atacama a tu propio ritmo en vehículo privado y con tarifas claras en CLP—sin buses llenos, con tiempos de espera definidos o acompañamiento en todo el recorrido.',
+    tours_scenic_caption: 'Rutas Privadas en Atacama · Tarifas Oficiales en CLP',
+
+    balloon_badge: 'EXPERIENCIA ESTRELLA · AMANECER',
+    balloon_eyebrow: 'EXPERIENCIA EN GLOBOS AEROSTÁTICOS',
+    balloon_title: 'Sobrevuela el Desierto de Atacama al Amanecer',
+    balloon_desc: 'Una experiencia única para contemplar los paisajes del desierto desde las alturas, coordinada directamente con Edson en San Pedro de Atacama.',
+    balloon_price_label: 'TARIFA',
+    balloon_per_person: '/ persona',
+    balloon_duration_label: 'DURACIÓN DEL VUELO',
+    balloon_duration_val: '45 min a 1 hora aprox.',
+    balloon_cta: 'Reservar Vuelo en Globo por WhatsApp',
+
+    excursions_eyebrow: '9 EXCURSIONES PRIVADAS · TARIFAS OFICIALES',
+    excursions_note: 'Valores publicados en pesos chilenos (CLP) por vehículo privado · Toca cualquier excursión para reservar directo por WhatsApp.',
+    tour_cta: 'Reservar por WhatsApp',
 
     trust_rating_meta: 'VERIFICADO EN GOOGLE MAPS · 15 RESEÑAS',
     trust_title: 'Servicio Local de Confianza en San Pedro de Atacama',
@@ -185,20 +273,19 @@ window.SM_LANGS.es = {
     rev_verify: 'Ver en Maps ↗',
 
     steps_eyebrow: 'RESERVA SIN COMPLICACIONES',
-    steps_title: 'Cómo Funciona Tu Traslado',
-    step_1_title: 'Envía Tu Vuelo y Hora por WhatsApp',
-    step_1_desc: 'Compártele a Edson tu horario de vuelo en Calama (CJC) o dirección en San Pedro y la cantidad de pasajeros.',
-    step_2_title: 'Recibe Tarifa Directa de Edson',
-    step_2_desc: 'Te respondemos al instante con un precio claro por vehículo privado y confirmación directa sin cargos extra.',
-    step_3_title: 'Encuentro en Llegadas o Tu Hotel',
-    step_3_desc: 'Al salir te espera tu sedán privado Nissan Versa gris oscuro para un viaje tranquilo y directo por Atacama.',
+    steps_title: 'Cómo Funciona Tu Reserva',
+    step_1_title: 'Elige Tu Traslado o Excursión',
+    step_1_desc: 'Envíale a Edson por WhatsApp tu horario de vuelo en Calama (CJC), tu hotel en San Pedro o la excursión privada que deseas hacer.',
+    step_2_title: 'Confirmación Directa con Edson',
+    step_2_desc: 'Te confirmamos hora de recogida y tarifa clara en CLP directo por WhatsApp, con pago en efectivo o transferencia bancaria chilena.',
+    step_3_title: 'Disfruta Atacama en Privado',
+    step_3_desc: 'Te esperamos puntualmente en llegadas o en tu alojamiento en tu sedán privado Nissan Versa para un viaje cómodo y seguro.',
 
     footer_host: 'Conductor y Despacho Directo: Edson',
-    footer_about: 'Traslados privados de aeropuerto 24/7 entre el Aeropuerto El Loa en Calama (CJC) y San Pedro de Atacama, además de recogidas locales programadas.',
+    footer_about: 'Traslados privados 24/7 entre el Aeropuerto El Loa en Calama (CJC) y San Pedro de Atacama ($90.000 CLP), además de excursiones privadas y experiencia en globos aerostáticos.',
     footer_hours: 'Abierto las 24 Horas · Lunes a Domingo',
     footer_cta: 'Escribir a Edson por WhatsApp →',
-    footer_map_caption: 'Camino a Quitor · San Pedro de Atacama',
-    footer_open_maps: 'Abrir Perfil Oficial en Google ↗',
+    footer_map_caption: 'San Pedro de Atacama · Perfiles Oficiales:',
     footer_rights: 'Todos los derechos reservados.',
     credit_powered: 'Desarrollado por',
 
